@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PLACEHOLDER BRAND: "Fieldline" — find/replace across index.html and privacy.html to rename. Prices and contact details are placeholders too. -->
+  <title>Fieldline — Google &amp; Facebook ads for local contractors</title>
+  <meta name="description" content="Fieldline runs Google and Facebook ads for pressure washing, window cleaning and landscaping companies. You own the accounts, pay the platforms directly, and get a weekly report of leads and booked jobs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M9 22V10h12M9 16h8' stroke='%23f97316' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #fafaf9; --surface: #ffffff; --ink: #111827; --muted: #5b6472; --line: #e7e5e4;
+      --accent: #ea580c; --accent-ink: #ffffff; --accent-soft: #fff1e8; --good: #15803d;
+      --radius: 16px; --max: 1120px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0c0d10; --surface: #15171c; --ink: #f4f4f5; --muted: #a1a1aa; --line: #26282f; --accent: #fb923c; --accent-ink: #111; --accent-soft: #2a1a0f; --good: #4ade80; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.025em; font-weight: 750; }
+    h3 { font-size: 19px; letter-spacing: -.01em; }
+    .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 15px; transition: transform .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { border: 1px solid var(--line); background: var(--surface); }
+    section { padding: 96px 0; }
+    .section-head { max-width: 640px; margin-bottom: 48px; }
+    .section-head p { color: var(--muted); margin-top: 12px; font-size: 17px; }
+
+    /* nav */
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; text-decoration: none; }
+    .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
+    .logo-mark svg { width: 16px; height: 16px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 15px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .btn { padding: 10px 18px; color: var(--accent-ink); }
+    @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* hero */
+    .hero { padding: 88px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .hero h1 span { color: var(--accent); }
+    .hero .lead { margin: 22px 0 32px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-points { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 32px; color: var(--muted); font-size: 14px; }
+    .hero-points span::before { content: "✓"; color: var(--good); font-weight: 700; margin-right: 6px; }
+    .report { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: 0 30px 60px -30px rgba(17,24,39,.25); }
+    .report-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .report-top b { font-size: 15px; }
+    .report-top small { color: var(--muted); font-size: 12px; }
+    .funnel { display: grid; gap: 10px; }
+    .funnel-row { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 12px; font-size: 14px; }
+    .bar { height: 10px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+    .funnel-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+    .report-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .kpi small { display: block; color: var(--muted); font-size: 12px; }
+    .kpi b { font-size: 20px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .sample-note { margin-top: 14px; font-size: 11px; color: var(--muted); }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* trades */
+    .trades { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+    .trades .wrap { display: flex; gap: 12px 34px; flex-wrap: wrap; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; font-size: 15px; }
+    .trades em { font-style: normal; color: var(--ink); font-weight: 700; }
+
+    /* pricing */
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; position: relative; }
+    .plan.featured { border: 2px solid var(--accent); box-shadow: 0 24px 48px -28px rgba(234,88,12,.45); }
+    .badge { position: absolute; top: -12px; left: 30px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+    .plan h3 { font-size: 20px; }
+    .plan .for { color: var(--muted); font-size: 14px; margin-top: 6px; min-height: 42px; }
+    .price { margin: 22px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+    .price b { font-size: 44px; letter-spacing: -.035em; font-weight: 800; }
+    .price span { color: var(--muted); }
+    .setup { font-size: 13px; color: var(--muted); }
+    .plan ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 11px; font-size: 15px; flex: 1; }
+    .plan li { padding-left: 26px; position: relative; }
+    .plan li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' stroke='%23ea580c' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+    .plan .btn { justify-content: center; }
+    .spend-note { margin-top: 22px; display: flex; gap: 14px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 18px 22px; font-size: 15px; }
+    .spend-note b { white-space: nowrap; }
+    @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .plan .for { min-height: 0; } }
+    @media (max-width: 560px) { .spend-note { flex-direction: column; gap: 4px; } }
+
+    /* split: you / us */
+    .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .card h3 { margin-bottom: 16px; }
+    .card ul { padding-left: 18px; display: grid; gap: 9px; color: var(--muted); }
+    .card ul li::marker { color: var(--accent); }
+    .card .time { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--good); }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+    .step { border-top: 2px solid var(--ink); padding-top: 18px; }
+    .step::before { counter-increment: step; content: "0" counter(step); font-weight: 800; color: var(--accent); font-size: 14px; }
+    .step h3 { margin: 8px 0 8px; }
+    .step p { color: var(--muted); font-size: 15px; }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+    /* promises */
+    .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .promise h3 { margin-bottom: 8px; }
+    .promise p { color: var(--muted); font-size: 15px; }
+    @media (max-width: 900px) { .promises { grid-template-columns: 1fr; } }
+
+    /* faq */
+    .faq { max-width: 760px; }
+    details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 10px; }
+
+    /* cta */
+    .cta { background: var(--ink); color: var(--bg); border-radius: 28px; padding: 64px 48px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: center; }
+    .cta p { color: color-mix(in srgb, var(--bg) 70%, transparent); margin-top: 12px; font-size: 17px; }
+    .cta .btn-primary { justify-self: end; font-size: 16px; padding: 16px 26px; }
+    @media (max-width: 800px) { .cta { grid-template-columns: 1fr; padding: 44px 28px; } .cta .btn-primary { justify-self: start; } }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+    .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="#top" aria-label="Fieldline home">
+        <span class="logo-mark"><svg viewBox="0 0 16 16"><path d="M4 13V3h8M4 8h6" stroke="#f97316" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+        Fieldline
+      </a>
+      <div class="nav-links">
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#book">Book a call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Google &amp; Facebook ads for local contractors</p>
+          <h1 style="margin-top:14px">More booked jobs.<br><span>Zero ad-account headaches.</span></h1>
+          <p class="lead">We build, run and report on your ads end to end. You spend about 30 minutes getting started, approve ads by text, and see exactly which ads turned into paying jobs every week.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#book">Book a 15-minute call →</a>
+            <a class="btn btn-ghost" href="#pricing">See pricing</a>
+          </div>
+          <div class="hero-points"><span>You own the ad accounts</span><span>No markup on ad spend</span><span>Weekly job-level reports</span></div>
+        </div>
+
+        <aside class="report" aria-label="Sample weekly report">
+          <div class="report-top"><b>Weekly report · Exterior cleaning</b><small>Mon–Sun</small></div>
+          <div class="funnel">
+            <div class="funnel-row"><span>Ad spend</span><div class="bar"><i style="width:100%"></i></div><strong>$412</strong></div>
+            <div class="funnel-row"><span>Leads</span><div class="bar"><i style="width:72%"></i></div><strong>18</strong></div>
+            <div class="funnel-row"><span>Qualified</span><div class="bar"><i style="width:52%"></i></div><strong>13</strong></div>
+            <div class="funnel-row"><span>Estimates</span><div class="bar"><i style="width:36%"></i></div><strong>9</strong></div>
+            <div class="funnel-row"><span>Jobs won</span><div class="bar"><i style="width:24%"></i></div><strong>6</strong></div>
+          </div>
+          <div class="report-foot">
+            <div class="kpi"><small>Cost per lead</small><b>$22.89</b></div>
+            <div class="kpi"><small>Cost per job</small><b>$68.67</b></div>
+            <div class="kpi"><small>Job revenue</small><b>$3,240</b></div>
+          </div>
+          <p class="sample-note">Illustrative example of our report format, not a client result.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trades"><div class="wrap"><em>Built for</em> Pressure washing · Window cleaning · Landscaping · Gutter cleaning · Lawn care · Exterior cleaning</div></div>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2 style="margin-top:10px">One flat monthly fee. Everything included.</h2>
+          <p>Pick the plan that fits how many services you sell. Your ad budget is separate and goes straight to Google and Meta on your own card.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Search Starter</h3>
+            <p class="for">One service, one area. Show up when homeowners search on Google.</p>
+            <div class="price"><b>$650</b><span>/month</span></div>
+            <p class="setup">+ $400 one-time setup</p>
+            <ul>
+              <li>Google Search campaign, built &amp; managed</li>
+              <li>Landing page with lead form</li>
+              <li>Call tracking number</li>
+              <li>Lead pipeline: new → quoted → won</li>
+              <li>Weekly report by email</li>
+            </ul>
+            <a class="btn btn-ghost" href="#book">Get started</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="badge">Most popular</span>
+            <h3>Local Growth</h3>
+            <p class="for">Search plus Facebook &amp; Instagram, so you're seen before they even search.</p>
+            <div class="price"><b>$1,100</b><span>/month</span></div>
+            <p class="setup">+ $400 one-time setup</p>
+            <ul>
+              <li>Everything in Search Starter</li>
+              <li>Facebook &amp; Instagram ads</li>
+              <li>Ad creative from your own job photos</li>
+              <li>Cost per booked job, tracked weekly</li>
+              <li>Monthly 30-minute strategy call</li>
+            </ul>
+            <a class="btn btn-primary" href="#book">Get started</a>
+          </article>
+
+          <article class="plan">
+            <h3>Multi-Service</h3>
+            <p class="for">Several services or service areas, each with its own campaigns and budget.</p>
+            <div class="price"><b>$1,600</b><span>/month</span></div>
+            <p class="setup">+ $600 one-time setup</p>
+            <ul>
+              <li>Everything in Local Growth</li>
+              <li>Up to 3 services or service areas</li>
+              <li>Separate landing page per service</li>
+              <li>Seasonal campaign planning</li>
+              <li>Priority changes &amp; support</li>
+            </ul>
+            <a class="btn btn-ghost" href="#book">Get started</a>
+          </article>
+        </div>
+
+        <div class="spend-note">
+          <b>Ad spend:</b>
+          <span>Paid directly to Google and Meta on your card, never through us and never marked up. Most of our clients start around $1,000–$1,500/month in ad spend; we'll recommend a number on the call.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">White-glove service</p>
+          <h2 style="margin-top:10px">You run jobs. We run everything else.</h2>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>Your part</h3>
+            <ul>
+              <li>A 30-minute kickoff call</li>
+              <li>Send us photos of your work</li>
+              <li>Add your card to the ad accounts once</li>
+              <li>Approve ads (a text reply is enough)</li>
+            </ul>
+            <span class="time">≈ 1 hour, once</span>
+          </div>
+          <div class="card">
+            <h3>Our part</h3>
+            <ul>
+              <li>Set up your Google Ads &amp; Meta accounts, in your name</li>
+              <li>Build your landing page, lead form and tracking number</li>
+              <li>Write the ads and create the visuals from your photos</li>
+              <li>Launch, watch spend daily and fix what isn't working</li>
+              <li>Track every lead from first click to paid job</li>
+              <li>Send a plain-English report every Monday</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 style="margin-top:10px">Live in about two weeks.</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Kickoff call</h3><p>We learn your services, area, best jobs and budget, and pick a plan together.</p></div>
+          <div class="step"><h3>We build</h3><p>Accounts, landing page, tracking number and ads, using your real job photos.</p></div>
+          <div class="step"><h3>You approve</h3><p>We text you the ads. Reply “looks good” or tell us what to change.</p></div>
+          <div class="step"><h3>Leads &amp; reports</h3><p>Leads come straight to you. Every Monday you see spend, leads and jobs won.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Our promises</p>
+          <h2 style="margin-top:10px">No black boxes.</h2>
+        </div>
+        <div class="promises">
+          <div class="card promise"><h3>You own your accounts</h3><p>Ad accounts are created in your business's name. If you ever leave, the accounts and all their history stay with you.</p></div>
+          <div class="card promise"><h3>Your money, your card</h3><p>Google and Meta bill you directly. We never touch your ad budget, and we never see your card or passwords.</p></div>
+          <div class="card promise"><h3>Jobs, not clicks</h3><p>We report what you actually care about: leads, estimates, jobs won and cost per job, not vanity numbers.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 style="margin-top:10px">Questions contractors ask us</h2>
+        </div>
+        <details><summary>How much should I spend on ads?</summary><p>It depends on your area and services. Most clients start around $1,000–$1,500 a month, paid directly to Google and Meta. We'll suggest a starting budget on the call and adjust based on cost per booked job.</p></details>
+        <details><summary>Do I need to know anything about Google Ads?</summary><p>No. We set up and manage everything. You approve ads by replying to a text and read a one-page report each week.</p></details>
+        <details><summary>Where do the leads go?</summary><p>Form leads and calls come straight to you by text, email or phone, the way you prefer. We also log each one so we can see which ads produce real jobs.</p></details>
+        <details><summary>What happens if I cancel?</summary><p>Your ad accounts, campaigns and history are already in your name, so they stay with you. Nothing gets held hostage.</p></details>
+        <details><summary>How soon will I get leads?</summary><p>Campaigns usually go live about two weeks after kickoff, once ads are approved and tracking is tested. Google Search ads often bring the first calls within days of launch.</p></details>
+      </div>
+    </section>
+
+    <section id="book" style="padding-top:24px">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>See what your area looks like.</h2>
+            <p>Book a free 15-minute call. We'll look at search demand for your services in your area and tell you honestly whether ads make sense for you.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:hello@example.com?subject=Book%20a%20call%20with%20Fieldline">Book a call →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Fieldline. Ads management for local contractors.</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="mailto:hello@example.com">hello@example.com</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
